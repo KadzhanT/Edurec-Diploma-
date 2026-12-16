@@ -1,0 +1,6 @@
+.page { display: grid; gap: 1rem; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; }
+.kpi { display: grid; gap: 0.2rem; }
+.kpi span { color: var(--muted); font-size: 0.85rem; }
+.kpi b { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1rem; }

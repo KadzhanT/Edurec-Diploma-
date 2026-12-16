@@ -1,0 +1,8 @@
+.wrap { min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; }
+.box { width: min(420px, 100%); display: grid; gap: 1rem; }
+.brand { font-weight: 700; font-size: 1.6rem; color: var(--accent); text-align: center; }
+.form { display: grid; gap: 0.8rem; }
+.error { color: var(--danger); background: var(--danger-soft); padding: 0.5rem 0.75rem; border-radius: 8px; font-size: 0.9rem; }
+.demo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.hint { color: var(--muted); font-size: 0.85rem; text-align: center; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }

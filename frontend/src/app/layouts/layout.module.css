@@ -1,0 +1,22 @@
+.shell { min-height: 100vh; display: grid; grid-template-rows: auto 1fr; }
+.header {
+  position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 1.25rem;
+  padding: 0.55rem 1.25rem; background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.brand { font-weight: 700; font-size: 1.15rem; color: var(--accent); }
+.brand:hover { text-decoration: none; }
+.nav { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+.nav a { padding: 0.35rem 0.7rem; border-radius: 8px; color: var(--muted); }
+.nav a:hover { text-decoration: none; background: var(--surface-2); color: var(--text); }
+.nav a[aria-current='page'], .nav a.active { background: var(--accent-soft); color: var(--accent); }
+.user { margin-left: auto; display: flex; align-items: center; gap: 0.5rem; }
+.who { display: grid; text-align: right; line-height: 1.15; }
+.who small { color: var(--muted); font-size: 0.75rem; }
+.who a { color: var(--text); }
+.main { padding: 1.5rem 1.25rem 3rem; width: min(1240px, 100%); margin: 0 auto; }
+.tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1rem; flex-wrap: wrap; }
+.tabs a { padding: 0.5rem 0.9rem; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs a:hover { text-decoration: none; color: var(--text); }
+.tabs a.active { color: var(--accent); border-bottom-color: var(--accent); }
+.center { min-height: 70vh; display: grid; place-items: center; text-align: center; }
+.center h1 { font-size: 3rem; margin: 0; color: var(--accent); }
