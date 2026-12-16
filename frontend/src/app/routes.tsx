@@ -16,10 +16,12 @@ import CoursesAdminPage from '../features/management/pages/CoursesAdminPage'
 import CourseFormPage from '../features/management/pages/CourseFormPage'
 import UsersRolesPage from '../features/management/pages/UsersRolesPage'
 import ModelPage from '../features/management/pages/ModelPage'
+import StudentsNaivePage from '../features/management/students/StudentsNaivePage'
 
 const MANAGE_TABS = [
   { to: 'dashboard', label: 'Dashboard' },
   { to: 'courses', label: 'Courses' },
+  { to: 'students/naive', label: 'Students (baseline)' },
 ]
 
 const ADMIN_TABS = [
@@ -64,6 +66,7 @@ export const routes: RouteObject[] = [
                       { path: 'courses', element: <CoursesAdminPage /> },
                       { path: 'courses/new', element: <CourseFormPage /> },
                       { path: 'courses/:courseId/edit', element: <CourseFormPage /> },
+                      { path: 'students/naive', element: <StudentsNaivePage /> },
                     ],
                   },
                 ],
