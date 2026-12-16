@@ -15,6 +15,7 @@ import org.springframework.test.web.servlet.ResultActionsDsl
 import org.springframework.test.web.servlet.delete
 import org.springframework.test.web.servlet.get
 import org.springframework.test.web.servlet.post
+import org.springframework.test.web.servlet.put
 import org.testcontainers.junit.jupiter.Container
 import org.testcontainers.junit.jupiter.Testcontainers
 import org.testcontainers.mongodb.MongoDBContainer
@@ -106,6 +107,28 @@ class ApiFlowIT {
             status { isOk() }
             jsonPath("$[0].course.code") { value("DS301") }
         }
+        // MANAGER: manages courses and reads student analytics, but has no access to /api/admin/**.
+        students.save(Student(email = "manager@test.kz", passwordHash = passwordEncoder.encode("manager123")!!, fullName = "Manager", roles = setOf("MANAGER")))
+        val manager = token(mvc.post("/api/auth/login") { json("""{"email":"manager@test.kz","password":"manager123"}""") })
+        mvc.post("/api/courses") { json(course.replace("DS201", "DS401")); bearer(manager) }.andExpect { status { isCreated() } }
+        mvc.post("/api/admin/recommendations/rebuild") { bearer(manager) }.andExpect { status { isForbidden() } }
+        mvc.get("/api/manage/students") { bearer(student) }.andExpect { status { isForbidden() } }
+        mvc.get("/api/manage/students").andExpect { status { isUnauthorized() } }
+        val aliceId = JsonPath.read<String>(mvc.get("/api/students/me") { bearer(student) }.body(), "$.id")
+        mvc.get("/api/manage/students") { bearer(manager) }.andExpect {
+            status { isOk() }
+            jsonPath("$.length()") { value(4) }
+            jsonPath("$[?(@.email == 'alice@test.kz')].interactionCount") { value(2) }
+            jsonPath("$[?(@.email == 'alice@test.kz')].avgRating") { value(4.0) }
+        }
+        val roles = """{"roles":["STUDENT","MANAGER"]}"""
+        mvc.put("/api/admin/users/$aliceId/roles") { json(roles); bearer(manager) }.andExpect { status { isForbidden() } }
+        mvc.put("/api/admin/users/$aliceId/roles") { json("""{"roles":["ROOT"]}"""); bearer(admin) }.andExpect { status { isBadRequest() } }
+        mvc.put("/api/admin/users/$aliceId/roles") { json(roles); bearer(admin) }.andExpect {
+            status { isOk() }
+            jsonPath("$.roles.length()") { value(2) }
+        }
+
         mvc.delete("/api/courses/$second") { bearer(admin) }.andExpect { status { isNoContent() } }
 
         mvc.delete("/api/courses/$courseId") { bearer(admin) }.andExpect { status { isNoContent() } }

@@ -41,7 +41,8 @@ class SecurityConfig(@Value("\${app.jwt.secret}") secret: String) {
                     .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                     .requestMatchers(HttpMethod.GET, "/", "/index.html", "/favicon.ico").permitAll()
                     .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                    .requestMatchers("/api/courses/**").hasRole("ADMIN")
+                    .requestMatchers("/api/manage/**").hasAnyRole("ADMIN", "MANAGER")
+                    .requestMatchers("/api/courses/**").hasAnyRole("ADMIN", "MANAGER")
                     .anyRequest().authenticated()
             }
             .oauth2ResourceServer { it.jwt { jwt -> jwt.jwtAuthenticationConverter(converter) } }

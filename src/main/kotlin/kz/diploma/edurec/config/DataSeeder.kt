@@ -42,6 +42,7 @@ class DataSeeder(
         if (!enabled) return
         if (courses.count() == 0L) return seed(size)
         log.info("Seed skipped: database is not empty")
+        ensureDemoAccounts() // older databases were seeded before the MANAGER role existed
         recommendations.rebuild() // the DB may predate the model; do not wait for the first scheduled run
     }
 
@@ -72,8 +73,14 @@ class DataSeeder(
         recommendations.rebuild()
     }
 
+    private fun ensureDemoAccounts() {
+        val missing = demoAccounts().filterNot { students.existsByEmail(it.email) }
+        if (missing.isNotEmpty()) students.saveAll(missing).also { log.info("Added demo accounts: {}", missing.map { it.email }) }
+    }
+
     private fun demoAccounts() = listOf(
         Student(email = "admin@demo.kz", passwordHash = passwordEncoder.encode("admin123")!!, fullName = "Platform Admin", roles = setOf("ADMIN")),
+        Student(email = "manager@demo.kz", passwordHash = passwordEncoder.encode("manager123")!!, fullName = "Course Manager", roles = setOf("MANAGER")),
         Student(
             email = "student@demo.kz", passwordHash = passwordEncoder.encode("student123")!!, fullName = "Demo Student",
             faculty = "Information Technology", group = "IT-23-1", yearOfStudy = 2,
