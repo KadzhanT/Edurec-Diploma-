@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from './hooks'
 import { fetchMe, selectAuth } from '../features/auth'
@@ -32,5 +32,10 @@ export function RequireRole({ roles }: { roles: readonly Role[] }) {
 /** /login and /register are pointless for a signed-in user. */
 export function PublicOnly() {
   const token = useAppSelector((s) => s.auth.token)
-  return token ? <Navigate to="/" replace /> : <Outlet />
+  if (token) return <Navigate to="/" replace />
+  return (
+    <Suspense fallback={<Spinner />}>
+      <Outlet />
+    </Suspense>
+  )
 }
