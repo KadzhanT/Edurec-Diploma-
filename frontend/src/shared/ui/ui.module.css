@@ -1,0 +1,38 @@
+.button {
+  display: inline-flex; align-items: center; gap: 0.4rem; justify-content: center;
+  border: 1px solid var(--border); background: var(--surface); border-radius: 8px;
+  padding: 0.45rem 0.9rem; cursor: pointer; white-space: nowrap;
+}
+.button:hover:not(:disabled) { background: var(--surface-2); }
+.button:disabled { opacity: 0.55; cursor: not-allowed; }
+.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.primary:hover:not(:disabled) { background: var(--accent); filter: brightness(1.08); }
+.danger { color: var(--danger); border-color: var(--danger-soft); }
+.ghost { border-color: transparent; background: transparent; }
+.small { padding: 0.25rem 0.6rem; font-size: 0.85rem; }
+
+.spinnerWrap { display: grid; place-items: center; padding: 2.5rem; color: var(--muted); gap: 0.6rem; }
+.spinner {
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 3px solid var(--border); border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.state { padding: 2rem; text-align: center; color: var(--muted); border: 1px dashed var(--border); border-radius: var(--radius); }
+.error { color: var(--danger); background: var(--danger-soft); border: 1px solid var(--danger-soft); }
+.state p { margin: 0 0 0.75rem; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1rem; }
+
+.badge {
+  display: inline-block; font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); white-space: nowrap;
+}
+.badgeMuted { background: var(--surface-2); color: var(--muted); }
+
+.backdrop { position: fixed; inset: 0; background: rgb(0 0 0 / 40%); display: grid; place-items: center; z-index: 50; padding: 1rem; }
+.modal { width: min(520px, 100%); max-height: 90vh; overflow: auto; }
+.modalHead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+
+.pager { display: flex; gap: 0.5rem; align-items: center; justify-content: center; margin-top: 1rem; color: var(--muted); }
