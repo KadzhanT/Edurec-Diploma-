@@ -10,7 +10,8 @@ import { fmtDate, fmtNumber } from '../../../shared/lib/format'
 import type { StudentSummary } from '../../../shared/lib/types'
 import { fetchStudents } from '../managementSlice'
 import { COLUMNS, compareBy, computeRanks, facultySummary, isLearner, matches, type SortDir, type SortKey } from './studentsData'
-import { createTableStats, RenderStats } from './RenderStats'
+import { RenderStats } from './RenderStats'
+import { createTableStats } from './tableStats'
 import s from './students.module.css'
 
 // Loading optimization: Recharts (the largest dependency) and the details card are separate chunks,
@@ -125,7 +126,7 @@ export default function StudentsTablePage() {
 
 /** State colocation: only this component re-renders every second. */
 function LoadedAgo({ loadedAt }: { loadedAt: number | null }) {
-  const [now, setNow] = useState(Date.now())
+  const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 1000)
     return () => clearInterval(id)

@@ -26,7 +26,12 @@ export default function CatalogPage() {
   useEffect(() => {
     if (debouncedSearch.trim() !== params.q) setParams({ q: debouncedSearch.trim(), page: '0' })
   }, [debouncedSearch]) // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => setSearch(params.q), [params.q]) // Back button changed the URL
+  // Back/Forward changed q in the URL: adjust the text box during render (no extra effect pass).
+  const [urlQ, setUrlQ] = useState(params.q)
+  if (params.q !== urlQ) {
+    setUrlQ(params.q)
+    setSearch(params.q)
+  }
 
   const query = useMemo<CourseQuery>(
     () => ({

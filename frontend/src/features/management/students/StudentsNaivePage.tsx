@@ -7,7 +7,8 @@ import { fmtDate, fmtNumber } from '../../../shared/lib/format'
 import type { StudentSummary } from '../../../shared/lib/types'
 import { fetchStudents } from '../managementSlice'
 import { COLUMNS, compareBy, computeRanksNaive, facultySummary, isLearner, matches, type SortDir, type SortKey } from './studentsData'
-import { createTableStats, RenderStats } from './RenderStats'
+import { RenderStats } from './RenderStats'
+import { createTableStats } from './tableStats'
 import StudentDetails from './StudentDetails'
 import FacultySummary from './FacultySummary'
 import s from './students.module.css'
@@ -33,7 +34,7 @@ export default function StudentsNaivePage() {
   const [sortKey, setSortKey] = useState<SortKey>('fullName')
   const [sortDir, setSortDir] = useState<SortDir>('asc')
   const [selectedId, setSelectedId] = useState<string | null>(null)
-  const [now, setNow] = useState(Date.now())
+  const [now, setNow] = useState(() => Date.now())
 
   useEffect(() => {
     dispatch(fetchStudents())

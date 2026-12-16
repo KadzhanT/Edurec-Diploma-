@@ -8,7 +8,7 @@ import { selectAuth } from '../selectors'
 import s from './auth.module.css'
 
 /** Where RequireAuth wanted to go before redirecting to /login. */
-export function useRedirectTarget() {
+function useRedirectTarget() {
   const location = useLocation()
   return (location.state as { from?: string } | null)?.from ?? '/'
 }

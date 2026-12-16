@@ -1,3 +1,4 @@
+/* eslint-disable react/only-export-components -- route config module, not a component module */
 import { lazy } from 'react'
 import { Navigate, type RouteObject } from 'react-router-dom'
 import { PublicOnly, RequireAuth, RequireRole } from './guards'

@@ -7,7 +7,7 @@ It continues Assignment #6 and keeps the same topic, database and data model. St
 |---|---|
 | Database | MongoDB 8 (Docker) |
 | Backend | Kotlin 2.4, Spring Boot 4.1 (Web MVC, Data MongoDB, Security + JWT, Cache, Scheduling) |
-| UI | Single page `src/main/resources/static/index.html` (vanilla JS, served by Spring) |
+| UI | React SPA in [`frontend/`](frontend/README.md) (React 19, Redux Toolkit, React Router); legacy single page `src/main/resources/static/index.html` |
 | API docs | springdoc OpenAPI, Swagger UI |
 | Tests | JUnit 5, MockK, Testcontainers (real MongoDB) |
 
@@ -28,8 +28,18 @@ The first start seeds an empty database with 40 courses, 202 students and about 
 | Demo account | Password | Role |
 |---|---|---|
 | `student@demo.kz` | `student123` | STUDENT (has a history, so gets personal recommendations) |
-| `admin@demo.kz` | `admin123` | ADMIN (manages courses, can rebuild the model) |
+| `manager@demo.kz` | `manager123` | MANAGER (manages courses, sees student analytics) |
+| `admin@demo.kz` | `admin123` | ADMIN (everything, plus user roles and model rebuild) |
 | `student1..200@demo.kz` | `password123` | synthetic students |
+
+### React frontend
+
+```bash
+MONGODB_URI=mongodb://localhost:27017/edurec_fe ./gradlew bootRun --args='--app.seed.students=3000'
+cd frontend && npm install && npm run dev     # http://localhost:5173
+```
+
+Architecture, routing, roles, the performance comparison and tests are described in [frontend/README.md](frontend/README.md).
 
 ### Configuration (environment variables or `--key=value`)
 
@@ -71,10 +81,12 @@ New endpoints added to the Assignment #6 API (all under JWT, except the public c
 | GET | `/api/students/me/recommendations?limit=10` | student | Personalized recommendations with a score and an explanation |
 | GET | `/api/courses/{id}/similar?limit=5` | public | "Students who took this also took…" |
 | POST | `/api/admin/recommendations/rebuild` | ADMIN | Recompute the model now, returns the statistics |
+| GET | `/api/manage/students` | MANAGER, ADMIN | All users with activity aggregates (events, enrollments, average grade and rating, last activity) |
+| PUT | `/api/admin/users/{id}/roles` | ADMIN | Replace the roles of a user (STUDENT, MANAGER, ADMIN) |
 
 Existing endpoints:
 - `POST /api/auth/register`, `POST /api/auth/login`
-- `GET/POST/PUT/DELETE /api/courses` (full-text search, filters)
+- `GET/POST/PUT/DELETE /api/courses` (full-text search, filters; changes need MANAGER or ADMIN)
 - `POST /api/interactions`
 - `GET /api/students/me/interactions`
 - `GET/PUT /api/students/me`
@@ -140,6 +152,8 @@ src/main/kotlin/kz/diploma/edurec/
   student/         profile
   recommendation/  CF engine, API, benchmark
   config/          security, data seeder
-src/main/resources/static/index.html   web UI
+  manage/          student analytics, user roles
+src/main/resources/static/index.html   legacy web UI
+frontend/                              React SPA (see frontend/README.md)
 docs/                                  performance report, final report, presentation
 ```
